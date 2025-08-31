@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Kemdé Holo - Excellence Culinaire à Moundou</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .animate-delay-1 { animation-delay: 0.2s; }
+        .animate-delay-2 { animation-delay: 0.4s; }
+        .animate-delay-3 { animation-delay: 0.6s; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            color: #222;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #d4a017;
+            border-radius: 2px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        .gold-text {
+            color: #d4a017;
+        }
+        
+        .gold-bg {
+            background-color: #d4a017;
+        }
+        
+        .gold-border {
+            border-color: #d4a017;
+        }
+        
+        .gold-hover:hover {
+            background-color: #b78c14;
+        }
+        
+        .chat-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-messages {
+            scrollbar-width: thin;
+            scrollbar-color: #d4a017 #f0f0f0;
+        }
+        
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb {
+            background-color: #d4a017;
+            border-radius: 3px;
+        }
+        
+        .menu-item {
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            background-color: #f9f9f9;
+            transform: translateX(5px);
+        }
+        
+        .admin-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .admin-panel.open {
+            transform: translateX(0);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900 font-serif">Kemdé Holo</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#specialites" class="text-gray-600 hover:text-amber-700 transition flex items-center">
+                    <i class="fas fa-utensils mr-2"></i> Spécialités
+                </a>
+                <a href="#galerie" class="text-gray-600 hover:text-amber-700 transition flex items-center">
+                    <i class="fas fa-images mr-2"></i> Galerie
+                </a>
+                <a href="#equipe" class="text-gray-600 hover:text-amber-700 transition flex items-center">
+                    <i class="fas fa-users mr-2"></i> Équipe
+                </a>
+                <a href="#temoignages" class="text-gray-600 hover:text-amber-700 transition flex items-center">
+                    <i class="fas fa-comment mr-2"></i> Avis
+                </a>
+                <a href="#actualites" class="text-gray-600 hover:text-amber-700 transition flex items-center">
+                    <i class="fas fa-newspaper mr-2"></i> Actualités
+                </a>
+                <a href="#contact" class="text-gray-600 hover:text-amber-700 transition flex items-center">
+                    <i class="fas fa-envelope mr-2"></i> Contact
+                </a>
+                <a href="#discussions" class="text-white bg-amber-700 hover:bg-amber-800 rounded-full px-5 py-2 transition flex items-center shadow-md">
+                    <i class="fas fa-comments mr-2"></i> Discussions
+                </a>
+            </div>
+            <button id="menu-btn" class="text-gray-600 md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg py-4 px-6">
+            <a href="#specialites" class="block py-3 border-b border-gray-100 text-gray-600 hover:text-amber-700 flex items-center">
+                <i class="fas fa-utensils mr-3"></i> Spécialités
+            </a>
+            <a href="#galerie" class="block py-3 border-b border-gray-100 text-gray-600 hover:text-amber-700 flex items-center">
+                <i class="fas fa-images mr-3"></i> Galerie
+            </a>
+            <a href="#equipe" class="block py-3 border-b border-gray-100 text-gray-600 hover:text-amber-700 flex items-center">
+                <i class="fas fa-users mr-3"></i> Équipe
+            </a>
+            <a href="#temoignages" class="block py-3 border-b border-gray-100 text-gray-600 hover:text-amber-700 flex items-center">
+                <i class="fas fa-comment mr-3"></i> Avis
+            </a>
+            <a href="#actualites" class="block py-3 border-b border-gray-100 text-gray-600 hover:text-amber-700 flex items-center">
+                <i class="fas fa-newspaper mr-3"></i> Actualités
+            </a>
+            <a href="#contact" class="block py-3 border-b border-gray-100 text-gray-600 hover:text-amber-700 flex items-center">
+                <i class="fas fa-envelope mr-3"></i> Contact
+            </a>
+            <a href="#discussions" class="block py-3 text-white bg-amber-700 hover:bg-amber-800 rounded-lg mt-2 flex items-center justify-center">
+                <i class="fas fa-comments mr-3"></i> Discussions
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20">
+        <div class="absolute inset-0 overflow-hidden">
+            <video autoplay loop muted playsinline class="absolute inset-0 object-cover w-full h-full">
+                <source src="images/video-4.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+        </div>
+        
+        <div class="container mx-auto relative z-10 px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <!-- Left Content -->
+                <div class="md:w-1/2 mb-12 md:mb-0 animate-fade-in">
+                    <div class="max-w-lg">
+                        <p class="text-lg text-amber-400 mb-4 animate-fade-in animate-delay-1">BIENVENUE CHEZ KEMDÉ HOLO</p>
+                        <h1 class="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight animate-fade-in animate-delay-1">
+                            Une expérience culinaire <span class="gold-text">inoubliable</span> à Moundou
+                        </h1>
+                        <p class="text-xl text-gray-200 mb-8 animate-fade-in animate-delay-2">
+                            Découvrez une cuisine locale authentique élaborée avec passion par notre chef Emmanuel Kemdeholo dans une ambiance chaleureuse et élégante.
+                        </p>
+                        <div class="flex flex-wrap gap-6 mb-8 animate-fade-in animate-delay-2">
+                            <div class="flex items-center">
+                                <div class="bg-amber-700 rounded-full p-2 mr-3">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-300 text-sm">HORAIRES</p>
+                                    <p class="text-gray-200">Ouvert tous les jours de 8h à 22h</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-amber-700 rounded-full p-2 mr-3">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-300 text-sm">EMPLACEMENT</p>
+                                    <p class="text-gray-200">Moundou, Tchad</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-4 animate-fade-in animate-delay-3">
+                            <a href="#specialites" class="gold-bg hover:gold-hover text-white font-bold py-4 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105 flex items-center">
+                                <i class="fas fa-book-open mr-2"></i> Explorer le Menu
+                            </a>
+                            <a href="#contact" class="bg-white hover:bg-gray-100 text-gray-900 font-bold py-4 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105 flex items-center">
+                                <i class="fas fa-phone-alt mr-2"></i> Nous Appeler
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Form -->
+                <div class="md:w-1/2 animate-fade-in animate-delay-2">
+                    <div class="bg-white bg-opacity-90 backdrop-blur-sm rounded-xl shadow-2xl p-8 max-w-md mx-auto">
+                        <h2 class="text-2xl font-bold mb-6 text-center font-serif">
+                            <i class="fas fa-calendar-alt gold-text mr-2"></i> Réservez votre table
+                        </h2>
+                        <form id="hero-reservation-form" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Nom Complet</label>
+                                <input type="text" id="hero-reservation-name" placeholder="Votre Nom" required 
+                                    class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Email</label>
+                                <input type="email" id="hero-reservation-email" placeholder="Votre Email" required 
+                                    class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Téléphone</label>
+                                <input type="tel" id="hero-reservation-phone" placeholder="Votre Numéro" 
+                                    class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-1">Nombre</label>
+                                    <select id="hero-reservation-guests" 
+                                        class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                        <option value="1">1 personne</option>
+                                        <option value="2">2 personnes</option>
+                                        <option value="3">3 personnes</option>
+                                        <option value="4">4 personnes</option>
+                                        <option value="5">5+ personnes</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-1">Date</label>
+                                    <input type="date" id="hero-reservation-date" required 
+                                        class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Demandes spéciales</label>
+                                <textarea id="hero-reservation-notes" placeholder="Allergies, anniversaire..." rows="2" 
+                                    class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"></textarea>
+                            </div>
+                            <button type="submit" class="w-full gold-bg hover:gold-hover text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex justify-center items-center">
+                                <i class="fas fa-check-circle mr-2"></i> Confirmer la Réservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gray-200 opacity-80 animate-bounce hidden md:block">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialities Section -->
+    <section id="specialites" class="py-20 px-6 bg-white">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Nos Spécialités</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-gray-50 rounded-xl p-8 card-hover animate-fade-in animate-delay-1">
+                    <div class="gold-bg rounded-full w-16 h-16 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4 font-serif">École de Cuisine</h3>
+                    <p class="text-gray-600 text-center">
+                        Nous formons la prochaine génération de chefs à une cuisine locale, diététique et saine, en combinant tradition et modernité.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-8 card-hover animate-fade-in animate-delay-2">
+                    <div class="gold-bg rounded-full w-16 h-16 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-utensils text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4 font-serif">Plats Signature</h3>
+                    <p class="text-gray-600 text-center">
+                        Découvrez nos spécialités uniques comme les rognons de bœuf ou notre carpaccio de capitaine, préparés avec des ingrédients locaux.
+                    </p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-8 card-hover animate-fade-in animate-delay-3">
+                    <div class="gold-bg rounded-full w-16 h-16 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4 font-serif">Passion et Partage</h3>
+                    <p class="text-gray-600 text-center">
+                        Le chef Emmanuel Kemdeholo transmet son savoir-faire et sa passion pour une cuisine qui respecte les produits et les traditions.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Menu Items -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold text-center mb-12 font-serif">Notre Menu Signature</h3>
+                
+                <div class="mb-12">
+                    <h4 class="text-xl font-bold mb-6 gold-text flex items-center">
+                        <i class="fas fa-fish mr-3"></i> Plats Principaux
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-bold text-lg">Filet de Capitaine</h5>
+                                    <p class="text-gray-600 text-sm">Poisson frais du Chari, sauce aux herbes locales</p>
+                                </div>
+                                <span class="font-bold gold-text">3 500 CFA</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-bold text-lg">Rognons de Bœuf</h5>
+                                    <p class="text-gray-600 text-sm">Aux oignons caramélisés et épices locales</p>
+                                </div>
+                                <span class="font-bold gold-text">4 000 CFA</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-bold text-lg">Poulet DG</h5>
+                                    <p class="text-gray-600 text-sm">Poulet fermier, plantains et légumes frais</p>
+                                </div>
+                                <span class="font-bold gold-text">3 500 CFA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-12">
+                    <h4 class="text-xl font-bold mb-6 gold-text flex items-center">
+                        <i class="fas fa-glass-whiskey mr-3"></i> Boissons & Vins
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-bold text-lg">Jus de Fruits Naturels</h5>
+                                    <p class="text-gray-600 text-sm">Mangue, gingembre ou bissap</p>
+                                </div>
+                                <span class="font-bold gold-text">1 500 CFA</span>
+                            </div>
+                        </div>
+                        <div class="menu-item p-4 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h5 class="font-bold text-lg">Vin Rouge Tchadien</h5>
+                                    <p class="text-gray-600 text-sm">Cuvée spéciale des producteurs locaux</p>
+                                </div>
+                                <span class="font-bold gold-text">5 000 CFA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="#" class="gold-bg hover:gold-hover text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 inline-flex items-center">
+                        <i class="fas fa-download mr-2"></i> Télécharger le Menu Complet (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galerie" class="py-20 px-6 bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Notre Galerie</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+                <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Plat signature" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white text-lg font-medium">Plat du Chef</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Présentation culinaire" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white text-lg font-medium">Spécialité Maison</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Ambiance du restaurant" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white text-lg font-medium">Salle à Manger</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Cuisine ouverte" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white text-lg font-medium">Cuisine Ouverte</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1564759079986-0b8efd4f5d6b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Atelier culinaire" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white text-lg font-medium">Atelier Culinaire</span>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Événement spécial" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <span class="text-white text-lg font-medium">Soirée Dégustation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center gold-text hover:underline font-medium">
+                    <i class="fas fa-instagram mr-2"></i> Voir plus sur Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipe" class="py-20 px-6 bg-white">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Notre Équipe</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="text-center card-hover animate-fade-in">
+                    <div class="relative inline-block mb-6">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                             alt="Chef Emmanuel Kemdeholo" class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-xl">
+                        <div class="absolute bottom-0 right-0 gold-bg rounded-full p-2">
+                            <i class="fas fa-utensils text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold font-serif gold-text mb-2">Emmanuel Kemdeholo</h3>
+                    <p class="text-gray-500 font-medium mb-4">Chef & Fondateur</p>
+                    <p class="text-gray-600 mb-4">
+                        Avec plus de 20 ans d'expérience, le Chef Emmanuel allie tradition et innovation pour créer des plats qui racontent l'histoire culinaire du Tchad.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-amber-700 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-500 hover:text-amber-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center card-hover animate-fade-in animate-delay-1">
+                    <div class="relative inline-block mb-6">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                             alt="Fatima Omar" class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-xl">
+                        <div class="absolute bottom-0 right-0 gold-bg rounded-full p-2">
+                            <i class="fas fa-wine-glass-alt text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold font-serif gold-text mb-2">Fatima Omar</h3>
+                    <p class="text-gray-500 font-medium mb-4">Chef Sommelière</p>
+                    <p class="text-gray-600 mb-4">
+                        Notre experte en accords mets-vins, Fatima sélectionne les meilleurs crus locaux et internationaux pour sublimer chaque plat de notre menu.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-amber-700 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-500 hover:text-amber-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center card-hover animate-fade-in animate-delay-2">
+                    <div class="relative inline-block mb-6">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                             alt="Mahamat Adam" class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-xl">
+                        <div class="absolute bottom-0 right-0 gold-bg rounded-full p-2">
+                            <i class="fas fa-concierge-bell text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold font-serif gold-text mb-2">Mahamat Adam</h3>
+                    <p class="text-gray-500 font-medium mb-4">Gérant</p>
+                    <p class="text-gray-600 mb-4">
+                        Mahamat veille à ce que chaque client vive une expérience exceptionnelle, du moment de la réservation jusqu'au départ.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-amber-700 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-500 hover:text-amber-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="temoignages" class="py-20 px-6 bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Avis Clients</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="flex gold-text mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500">2 jours ago</span>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">
+                        "Une expérience culinaire exceptionnelle ! Le filet de capitaine était parfaitement cuit et les saveurs étaient tout simplement divines. Le service était impeccable."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Amina K." class="w-12 h-12 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-bold">Amina K.</h4>
+                            <p class="text-sm text-gray-500">N'Djaména, Tchad</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="flex gold-text mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500">1 semaine ago</span>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">
+                        "L'ambiance est chaleureuse et le personnel très attentionné. J'ai particulièrement apprécié les explications du chef sur les ingrédients locaux utilisés."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Mahamat D." class="w-12 h-12 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-bold">Mahamat D.</h4>
+                            <p class="text-sm text-gray-500">Moundou, Tchad</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-sm card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="flex gold-text mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-sm text-gray-500">3 semaines ago</span>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">
+                        "Nous avons célébré notre anniversaire de mariage ici et tout était parfait. Le gâteau offert était délicieux et la table spécialement décorée. Un souvenir inoubliable !"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Fatimé H." class="w-12 h-12 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-bold">Fatimé H.</h4>
+                            <p class="text-sm text-gray-500">Sarh, Tchad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-2xl mx-auto mt-16 bg-white rounded-xl shadow-sm p-8">
+                <h3 class="text-2xl font-bold text-center mb-6 font-serif">Partagez votre expérience</h3>
+                <form id="testimonial-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1">Votre Nom</label>
+                            <input type="text" id="testimonial-author" placeholder="Nom Complet" required 
+                                class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-1">Note</label>
+                            <select class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                <option value="5">★★★★★ Excellent</option>
+                                <option value="4">★★★★☆ Très bien</option>
+                                <option value="3">★★★☆☆ Bien</option>
+                                <option value="2">★★☆☆☆ Moyen</option>
+                                <option value="1">★☆☆☆☆ Décevant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-1">Votre Avis</label>
+                        <textarea id="testimonial-content" placeholder="Décrivez votre expérience..." rows="4" required 
+                            class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"></textarea>
+                    </div>
+                    <button type="submit" class="w-full gold-bg hover:gold-hover text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                        <i class="fas fa-paper-plane mr-2"></i> Publier votre Avis
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="actualites" class="py-20 px-6 bg-white">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Actualités & Événements</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+                <div class="bg-gray-50 rounded-xl overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Soirée vin" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-calendar-alt mr-2 gold-text"></i>
+                            <span>15 Juillet 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 font-serif">Soirée Dégustation de Vins Locaux</h3>
+                        <p class="text-gray-600 mb-4">
+                            Rejoignez-nous pour une soirée exceptionnelle avec notre sommelier Fatima Omar qui vous fera découvrir les meilleurs crus de la région, en accord avec nos fromages affinés maison. Réservation obligatoire.
+                        </p>
+                        <a href="#" class="inline-flex items-center gold-text hover:underline font-medium">
+                            En savoir plus <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" 
+                         alt="Atelier cuisine" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <i class="fas fa-calendar-alt mr-2 gold-text"></i>
+                            <span>Tous les samedis</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 font-serif">Ateliers Culinaires du Chef</h3>
+                        <p class="text-gray-600 mb-4">
+                            Apprenez les secrets de la cuisine tchadienne avec notre chef Emmanuel. Chaque semaine, un nouveau thème : sauces traditionnelles, techniques de cuisson, ou pâtisserie locale. Places limitées.
+                        </p>
+                        <a href="#" class="inline-flex items-center gold-text hover:underline font-medium">
+                            S'inscrire <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="gold-bg hover:gold-hover text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 inline-flex items-center">
+                    <i class="fas fa-list mr-2"></i> Voir toutes les actualités
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Section -->
+    <section id="discussions" class="py-20 px-6 bg-gray-50">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Communauté & Discussions</h2>
+            
+            <div class="max-w-4xl mx-auto mt-12">
+                <div class="chat-container bg-white">
+                    <div class="bg-amber-700 text-white py-4 px-6 flex items-center">
+                        <i class="fas fa-comments mr-3 text-xl"></i>
+                        <h3 class="text-xl font-bold">Chat Public</h3>
+                    </div>
+                    <div id="chat-messages" class="chat-messages h-96 p-6">
+                        <div class="message received bg-gray-100 text-gray-800 rounded-lg p-4 mb-3 max-w-xs">
+                            <span class="font-bold">Admin:</span> Bienvenue sur le chat du restaurant Kemdé Holo ! Posez vos questions ici.
+                        </div>
+                        <div class="message sent bg-amber-700 text-white rounded-lg p-4 mb-3 ml-auto max-w-xs">
+                            <span class="font-bold">Moi:</span> Bonjour, quelle est la spécialité du jour ?
+                        </div>
+                    </div>
+                    <form id="chat-input-form" class="p-4 border-t border-gray-200 flex">
+                        <input type="text" id="chat-input" placeholder="Écrire un message..." 
+                               class="flex-grow p-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <button type="submit" class="gold-bg hover:gold-hover text-white font-bold py-3 px-6 rounded-r-lg transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div id="user-id-display" class="text-center text-sm text-gray-500 mt-4 px-4 py-2 bg-gray-100 rounded-lg">
+                    ID Utilisateur: Chargement...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-white">
+        <div class="container mx-auto">
+            <h2 class="section-title text-center">Contactez-nous</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+                <div>
+                    <div class="bg-gray-50 rounded-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6 font-serif">Informations de Contact</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="gold-bg rounded-full p-3 mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Adresse</h4>
+                                    <p class="text-gray-600">123 Avenue du Chef, Quartier Gourmet<br>Moundou, Tchad</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="gold-bg rounded-full p-3 mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Téléphone</h4>
+                                    <p class="text-gray-600">+235 66 26 43 51<br>Ouvert tous les jours de 8h à 22h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="gold-bg rounded-full p-3 mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Email</h4>
+                                    <p class="text-gray-600">contact@kemdeholo.td<br>Reservations: reservations@kemdeholo.td</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="gold-bg rounded-full p-3 mr-4 flex-shrink-0">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Horaires</h4>
+                                    <p class="text-gray-600">Lundi - Dimanche: 8h - 22h<br>Service continu</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-lg mb-4">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-gray-200 hover:gold-bg hover:text-white rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 hover:gold-bg hover:text-white rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 hover:gold-bg hover:text-white rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+                                    <i class="fab fa-tripadvisor"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-gray-50 rounded-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6 font-serif">Envoyez-nous un message</h3>
+                        
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-1">Prénom</label>
+                                    <input type="text" placeholder="Votre prénom" 
+                                           class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-1">Nom</label>
+                                    <input type="text" placeholder="Votre nom" 
+                                           class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Email</label>
+                                <input type="email" placeholder="Votre email" 
+                                       class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Sujet</label>
+                                <select class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                    <option value="">Sélectionnez un sujet</option>
+                                    <option value="reservation">Réservation</option>
+                                    <option value="event">Événement privé</option>
+                                    <option value="formation">Formation culinaire</option>
+                                    <option value="other">Autre demande</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-1">Message</label>
+                                <textarea rows="4" placeholder="Votre message" 
+                                          class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full gold-bg hover:gold-hover text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i> Envoyer le Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <div class="h-96 w-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15737.028417446457!2d16.0804575!3d8.5666675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10f2f5a4ff7af7a1%3A0x3d9e1f8f0b6b1b1b!2sMoundou%2C%20Tchad!5e0!3m2!1sfr!2sus!4v1620000000000!5m2!1sfr!2sus" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 font-serif">Kemdé Holo</h3>
+                    <p class="text-gray-400 mb-4">
+                        Restaurant et école de cuisine à Moundou, offrant une expérience culinaire unique alliant tradition et innovation.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-tripadvisor"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Liens rapides</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#specialites" class="text-gray-400 hover:text-amber-400 transition">Nos Spécialités</a></li>
+                        <li><a href="#galerie" class="text-gray-400 hover:text-amber-400 transition">Galerie</a></li>
+                        <li><a href="#equipe" class="text-gray-400 hover:text-amber-400 transition">Notre Équipe</a></li>
+                        <li><a href="#actualites" class="text-gray-400 hover:text-amber-400 transition">Actualités</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-amber-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Horaires</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Lundi - Vendredi: 8h - 22h</li>
+                        <li>Samedi - Dimanche: 8h - 23h</li>
+                        <li>Service continu</li>
+                        <li>Ateliers: Samedi 10h-12h</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">
+                        Abonnez-vous pour recevoir nos actualités et offres spéciales.
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" 
+                               class="flex-grow p-3 rounded-l-lg border border-gray-700 bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <button type="submit" class="gold-bg hover:gold-hover text-white p-3 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Restaurant Kemdé Holo - Moundou. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Panel Toggle Button -->
+    <button id="admin-panel-toggle-btn" class="fixed bottom-8 right-8 bg-amber-700 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-xl hover:bg-amber-800 transition pulse">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel fixed top-0 right-0 w-full max-w-md h-full bg-white z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold font-serif">
+                    <i class="fas fa-user-shield gold-text mr-2"></i> Panneau Admin
+                </h2>
+                <button id="close-admin-panel-btn" class="text-gray-500 hover:text-gray-700 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="user-id-display" class="bg-gray-100 text-gray-700 text-sm p-3 rounded-lg mb-6">
+                <i class="fas fa-id-card gold-text mr-2"></i> ID Utilisateur: <span class="font-mono">Chargement...</span>
+            </div>
+            
+            <div class="mb-8">
+                <h3 class="text-xl font-bold mb-4 font-serif flex items-center">
+                    <i class="fas fa-newspaper gold-text mr-2"></i> Gestion des Actualités
+                </h3>
+                
+                <form id="news-form" class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-1">Titre</label>
+                        <input type="text" id="news-title" placeholder="Titre de l'actualité" required 
+                               class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-1">Contenu</label>
+                        <textarea id="news-content" placeholder="Contenu de l'actualité" rows="6" required 
+                                  class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"></textarea>
+                    </div>
+                    <button type="submit" class="w-full gold-bg hover:gold-hover text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                        <i class="fas fa-save mr-2"></i> Sauvegarder
+                    </button>
+                </form>
+                
+                <h4 class="font-bold mb-3 text-gray-700">Actualités enregistrées</h4>
+                <div id="admin-news-list" class="space-y-3">
+                    <div class="bg-gray-100 rounded-lg p-4">
+                        <p class="text-gray-500 italic">Aucune actualité enregistrée</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-8">
+                <h3 class="text-xl font-bold mb-4 font-serif flex items-center">
+                    <i class="fas fa-comments gold-text mr-2"></i> Modération du Chat
+                </h3>
+                
+                <div class="chat-container bg-gray-50">
+                    <div class="bg-amber-700 text-white py-3 px-6 flex items-center">
+                        <i class="fas fa-comments mr-3"></i>
+                        <h3 class="font-bold">Chat Public</h3>
+                    </div>
+                    <div id="chat-messages" class="chat-messages h-64 p-4">
+                        <div class="message received bg-gray-200 text-gray-800 rounded-lg p-3 mb-2 max-w-xs">
+                            <span class="font-bold">Admin:</span> Bienvenue sur le chat du restaurant Kemdé Holo !
+                        </div>
+                    </div>
+                    <form id="chat-input-form" class="p-3 border-t border-gray-200 flex">
+                        <input type="text" id="chat-input" placeholder="Écrire un message..." 
+                               class="flex-grow p-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <button type="submit" class="gold-bg hover:gold-hover text-white p-3 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="mt-4">
+                    <button class="bg-gray-800 hover:bg-gray-900 text-white py-2 px-4 rounded-lg text-sm">
+                        <i class="fas fa-trash-alt mr-2"></i> Effacer l'historique
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase and Custom JS -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, getDocs, deleteDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForDemoOnly",
+            authDomain: "kemde-holo-restaurant.firebaseapp.com",
+            projectId: "kemde-holo-restaurant",
+            storageBucket: "kemde-holo-restaurant.appspot.com",
+            messagingSenderId: "123456789012",
+            appId: "1:123456789012:web:dummyappidforthisdemo"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Auth state observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("User signed in:", user.uid);
+                document.getElementById('user-id-display').innerHTML = `<i class="fas fa-id-card gold-text mr-2"></i> ID Utilisateur: <span class="font-mono">${user.uid.substring(0, 8)}...</span>`;
+                setupChat();
+                setupNews();
+            } else {
+                console.log("No user signed in");
+                signInAnonymously(auth).catch((error) => {
+                    console.error("Anonymous sign-in error:", error);
+                });
+            }
+        });
+
+        // Chat functionality
+        function setupChat() {
+            const chatRef = collection(db, "public_chat");
+            const chatQuery = query(chatRef, orderBy("timestamp"));
+            
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-input-form');
+            const chatInput = document.getElementById('chat-input');
+            
+            // Listen for new messages
+            onSnapshot(chatQuery, (snapshot) => {
+                chatMessages.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const msg = doc.data();
+                    const messageDiv = document.createElement('div');
+                    messageDiv.classList.add('message', 'mb-2', 'max-w-xs', 'rounded-lg', 'p-3');
+                    
+                    if (msg.userId === auth.currentUser?.uid) {
+                        messageDiv.classList.add('sent', 'bg-amber-700', 'text-white', 'ml-auto');
+                        messageDiv.innerHTML = `<span class="font-bold">Moi:</span> ${msg.text}`;
+                    } else {
+                        messageDiv.classList.add('received', 'bg-gray-100', 'text-gray-800');
+                        messageDiv.innerHTML = `<span class="font-bold">${msg.author || 'Anonyme'}:</span> ${msg.text}`;
+                    }
+                    
+                    chatMessages.appendChild(messageDiv);
+                });
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            });
+            
+            // Send new message
+            chatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const text = chatInput.value.trim();
+                if (!text) return;
+                
+                try {
+                    await addDoc(chatRef, {
+                        text: text,
+                        author: "Admin",
+                        userId: auth.currentUser?.uid,
+                        timestamp: serverTimestamp()
+                    });
+                    chatInput.value = '';
+                } catch (error) {
+                    console.error("Error sending message:", error);
+                }
+            });
+        }
+
+        // News functionality
+        function setupNews() {
+            const newsRef = collection(db, "news");
+            const newsQuery = query(newsRef, orderBy("timestamp", "desc"));
+            
+            const newsForm = document.getElementById('news-form');
+            const newsList = document.getElementById('admin-news-list');
+            
+            // Listen for news updates
+            onSnapshot(newsQuery, (snapshot) => {
+                newsList.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    newsList.innerHTML = '<div class="bg-gray-100 rounded-lg p-4"><p class="text-gray-500 italic">Aucune actualité enregistrée</p></div>';
+                    return;
+                }
+                
+                snapshot.forEach(doc => {
+                    const newsItem = doc.data();
+                    const newsDiv = document.createElement('div');
+                    newsDiv.classList.add('bg-gray-100', 'rounded-lg', 'p-4', 'mb-3');
+                    
+                    newsDiv.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold">${newsItem.title}</h4>
+                            <div class="flex space-x-2">
+                                <button data-id="${doc.id}" class="publish-btn text-xs bg-green-500 hover:bg-green-600 text-white py-1 px-2 rounded">
+                                    Publier
+                                </button>
+                                <button data-id="${doc.id}" class="delete-btn text-xs bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded">
+                                    Supprimer
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">${newsItem.content.substring(0, 100)}...</p>
+                        <p class="text-xs text-gray-500">${new Date(newsItem.timestamp?.toDate()).toLocaleString()}</p>
+                    `;
+                    
+                    newsList.appendChild(newsDiv);
+                });
+                
+                // Add event listeners to buttons
+                document.querySelectorAll('.publish-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const docId = e.target.getAttribute('data-id');
+                        alert(`Publishing news item ${docId} (simulated)`);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const docId = e.target.getAttribute('data-id');
+                        try {
+                            await deleteDoc(doc(db, "news", docId));
+                        } catch (error) {
+                            console.error("Error deleting news:", error);
+                        }
+                    });
+                });
+            });
+            
+            // Submit new news item
+            newsForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const title = document.getElementById('news-title').value.trim();
+                const content = document.getElementById('news-content').value.trim();
+                
+                if (!title || !content) return;
+                
+                try {
+                    await addDoc(newsRef, {
+                        title: title,
+                        content: content,
+                        timestamp: serverTimestamp(),
+                        published: false
+                    });
+                    
+                    document.getElementById('news-title').value = '';
+                    document.getElementById('news-content').value = '';
+                } catch (error) {
+                    console.error("Error adding news:", error);
+                }
+            });
+        }
+
+        // UI Interactions
+        document.getElementById('admin-panel-toggle-btn').addEventListener('click', () => {
+            document.getElementById('admin-panel').classList.toggle('open');
+        });
+
+        document.getElementById('close-admin-panel-btn').addEventListener('click', () => {
+            document.getElementById('admin-panel').classList.remove('open');
+        });
+
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Form submissions (simulated)
+        document.getElementById('hero-reservation-form')
+        </script>
+
+</body>
+</html>
